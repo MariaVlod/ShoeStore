@@ -1,0 +1,123 @@
+﻿@model IEnumerable<WebApplication4.Models.Order>
+
+@{
+    ViewData["Title"] = "Index";
+}
+<link href="~/css/Index.css" rel="stylesheet" />
+<h1 class="text-start fw-bold">Замовлення</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-dark" btn-lg">Додати нове замовлення</a>
+</p>
+
+<form method="get">
+    <div class="row g-3">
+        <!-- Поле пошуку -->
+        <div class="col-md-3">
+            <label for="searchString" class="form-label">Пошук:</label>
+            <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" class="form-control" />
+        </div>
+
+        <!-- Сортування за Дата -->
+        <div class="col-md-3">
+            <label for="orderDateSort" class="form-label">Сортувати за Дата:</label>
+            <select name="orderDateSort" class="form-select">
+                <option value="default" selected="@(ViewData["OrderDateSort"]?.ToString() == "default")">Сортувати за замовчуванням</option>
+                <option value="OrderDate" selected="@(ViewData["OrderDateSort"]?.ToString() == "OrderDate")">По зростанню</option>
+                <option value="orderDate_desc" selected="@(ViewData["OrderDateSort"]?.ToString() == "orderDate_desc")">По спаданню</option>
+            </select>
+        </div>
+
+        <!-- Сортування за Загальна сума -->
+        <div class="col-md-3">
+            <label for="totalAmountSort" class="form-label">Сортувати за Загальна сума:</label>
+            <select name="totalAmountSort" class="form-select">
+                <option value="default" selected="@(ViewData["TotalAmountSort"]?.ToString() == "default")">Сортувати за замовчуванням</option>
+                <option value="TotalAmount" selected="@(ViewData["TotalAmountSort"]?.ToString() == "TotalAmount")">Мін. до Макс.</option>
+                <option value="totalAmount_desc" selected="@(ViewData["TotalAmountSort"]?.ToString() == "totalAmount_desc")">Макс. до Мін.</option>
+            </select>
+        </div>
+
+        <!-- Сортування за Користувач -->
+        <div class="col-md-3">
+            <label for="userSort" class="form-label">Сортувати за Користувач:</label>
+            <select name="userSort" class="form-select">
+                <option value="default" selected="@(ViewData["UserSort"]?.ToString() == "default")">Сортувати за замовчуванням</option>
+                <option value="User" selected="@(ViewData["UserSort"]?.ToString() == "User")">Фамілія (Від А до Я)</option>
+                <option value="user_desc" selected="@(ViewData["UserSort"]?.ToString() == "user_desc")">Фамілія (Від Я до А)</option>
+            </select>
+        </div>
+
+        <!-- Кнопки -->
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary">Фільтрувати</button>
+            <a href="/Orders/Index" class="btn btn-secondary">Очистити</a>
+        </div>
+    </div>
+</form>
+
+<h2>Середня вартість замовлення: @ViewData["AverageOrderValue"] грн</h2>
+
+
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>
+                ID
+            </th>
+            <th>
+                Дата замовлення
+            </th>
+            <th>
+               Статус
+            </th>
+            <th>
+                Загальна вартість 
+            </th>
+            <th>
+                Доставка
+            </th>
+            <th>
+                Користувач
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                    @Html.DisplayFor(modelItem => item.OrdersId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.OrderDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Status)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TotalAmount)
+            </td>
+                <td>
+                    @if (item.ShippingMethods != null)
+                    {
+                        @Html.DisplayFor(modelItem => item.ShippingMethods.MethodName)
+                    }
+                    else
+                    {
+                        <span>Немає даних</span>
+                    }
+                </td>
+
+                <td>
+                    @($"{item.User.FirstName} {item.User.LastName}")
+                </td>
+            <td>
+                    <a asp-action="Edit" asp-route-id="@item.OrdersId" class="btn btn-warning btn-sm">Редагувати</a>
+                    <a asp-action="Details" asp-route-id="@item.OrdersId" class="btn btn-info btn-sm">Деталі</a>
+                    <a asp-action="Delete" asp-route-id="@item.OrdersId" class="btn btn-danger btn-sm">Видалити</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

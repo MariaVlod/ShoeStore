@@ -1,0 +1,48 @@
+﻿@model WebApplication4.Models.Review
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Детально</h1>
+
+<div>
+    <h4>Відгук</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            Рейтинг:
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Rating)
+        </dd>
+        <dt class = "col-sm-2">
+            Коментарій:
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Comment)
+        </dd>
+        <dt class = "col-sm-2">
+            Дата Відгука:
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ReviewDate)
+        </dd>
+        <dt class = "col-sm-2">
+            Взуття:
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Product.Name)
+        </dd>
+        <dt class = "col-sm-2">
+            Користувач:
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.User.FirstName) @Html.DisplayFor(model => model.User.LastName)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.ReviewsId">Редагувати</a> |
+    <a asp-action="Index">Повернутися назад</a>
+</div>

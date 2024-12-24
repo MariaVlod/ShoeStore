@@ -1,0 +1,217 @@
+﻿/* Загальні стилі */
+body {
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background: linear-gradient(135deg, #f9f6f7 0%, #fff8e7 100%);
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 30px;
+    background-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+    border-radius: 16px;
+    border-top: 5px solid #ffcccb;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .container:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+    }
+
+h1 {
+    font-size: 28px;
+    color: #1a1a1a;
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+    h1::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 3px;
+        background: linear-gradient(90deg, #ffcccb, #ffc0b3);
+        border-radius: 2px;
+    }
+
+/* Стилі форми */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    position: relative;
+    margin-bottom: 5px;
+}
+
+label {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 8px;
+    display: block;
+    transition: color 0.3s ease;
+}
+
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #eee;
+    border-radius: 8px;
+    font-size: 15px;
+    color: #333;
+    background-color: #fff;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    textarea:focus,
+    select:focus {
+        border-color: #ffcccb;
+        outline: none;
+        box-shadow: 0 0 0 4px rgba(255, 204, 203, 0.2);
+        background-color: #fff;
+    }
+
+textarea {
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.5;
+}
+
+button {
+    background: linear-gradient(45deg, #ffcccb, #ffc0b3);
+    color: #1a1a1a;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+    button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(255, 204, 203, 0.4);
+    }
+
+    button:active {
+        transform: translateY(0);
+    }
+
+    button:disabled {
+        background: #e0e0e0;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+    }
+
+/* Анімації */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-group {
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* Повідомлення про помилки */
+.error-message {
+    color: #e53935;
+    font-size: 13px;
+    margin-top: 5px;
+    padding-left: 4px;
+    display: flex;
+    align-items: center;
+    opacity: 0;
+    animation: fadeIn 0.3s ease-out forwards;
+}
+
+    .error-message::before {
+        content: '⚠';
+        margin-right: 6px;
+    }
+
+/* Адаптивність */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        margin: 20px auto;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    button {
+        padding: 12px 24px;
+        font-size: 15px;
+    }
+}
+
+/* Темна тема */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+    }
+
+    .container {
+        background-color: rgba(40, 40, 40, 0.95);
+    }
+
+    h1 {
+        color: #fff;
+    }
+
+    label {
+        color: #ccc;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea,
+    select {
+        background-color: rgba(255, 255, 255, 0.05);
+        border-color: #444;
+        color: #fff;
+    }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        textarea:focus,
+        select:focus {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+}

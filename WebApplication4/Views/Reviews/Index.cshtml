@@ -1,0 +1,134 @@
+﻿@model IEnumerable<WebApplication4.Models.Review>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1 class="text-start fw-bold">Відгуки</h1>
+<link href="~/css/Index.css" rel="stylesheet" />
+
+
+<p>
+    <a asp-action="Create" class="btn btn-dark" btn-lg">Додати новий відгук</a>
+</p>
+
+
+@{
+    ViewData["Title"] = "Відгуки";
+    var currentProduct = ViewData["CurrentProduct"]?.ToString();
+    var currentUser = ViewData["CurrentUser"]?.ToString();
+    var currentSortOrder = ViewData["SortOrder"]?.ToString();
+    var currentFilter = ViewData["CurrentFilter"]?.ToString();
+}
+
+
+
+<form method="get">
+    <div class="row g-3">
+        <!-- Поле пошуку -->
+        <div class="col-md-3">
+            <label for="searchString" class="form-label">Пошук:</label>
+            <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" class="form-control" />
+        </div>
+
+        <!-- Фільтр продуктів -->
+        <div class="col-md-3">
+            <label for="productId" class="form-label">Взуття:</label>
+            <select name="productId" class="form-select">
+                <option value="">Всі продукти</option>
+                @foreach (var product in ViewData["Products"] as SelectList)
+                {
+                    <option value="@product.Value" selected="@(ViewData["CurrentProduct"]?.ToString() == product.Value)">
+                        @product.Text
+                    </option>
+                }
+            </select>
+        </div>
+
+        <!-- Фільтр користувачів -->
+        <div class="col-md-3">
+            <label for="userId" class="form-label">Користувач:</label>
+            <select name="userId" class="form-select">
+                <option value="">Всі користувачі</option>
+                @foreach (var user in ViewData["Users"] as SelectList)
+                {
+                    <option value="@user.Value" selected="@(ViewData["CurrentUser"]?.ToString() == user.Value)">
+                        @user.Text
+                    </option>
+                }
+            </select>
+        </div>
+
+        <!-- Сортування -->
+        <div class="col-md-3">
+            <label for="sortOrder" class="form-label">Сортувати за:</label>
+            <select name="sortOrder" class="form-select">
+                <option value="Rating" selected="@(ViewData["SortOrder"]?.ToString() == "Rating")">Рейтинг (Від низького до високого)</option>
+                <option value="rating_desc" selected="@(ViewData["SortOrder"]?.ToString() == "rating_desc")">Рейтинг (Від високого до низького)</option>
+                <option value="FamilyName" selected="@(ViewData["SortOrder"]?.ToString() == "FamilyName")">Прізвище (Від А до Я)</option>
+                <option value="familyName_desc" selected="@(ViewData["SortOrder"]?.ToString() == "familyName_desc")">Прізвище (Від Я до А)</option>
+                <option value="ProductName" selected="@(ViewData["SortOrder"]?.ToString() == "ProductName")">Назва товару (Від А до Я)</option>
+                <option value="productName_desc" selected="@(ViewData["SortOrder"]?.ToString() == "productName_desc")">Назва товару (Від Я до А)</option>
+                <option value="Date" selected="@(ViewData["SortOrder"]?.ToString() == "Date")">Дата (Спочатку новіші)</option>
+                <option value="date_desc" selected="@(ViewData["SortOrder"]?.ToString() == "date_desc")">Дата (Спочатку старіші)</option>
+            </select>
+        </div>
+
+        <!-- Кнопки -->
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary">Фільтрувати</button>
+            <a href="/Reviews/Index" class="btn btn-secondary">Очистити</a>
+        </div>
+    </div>
+</form>
+
+
+
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>
+                Рейтинг
+            </th>
+            <th>
+                Коментар
+            </th>
+            <th>
+                Дата відгука
+            </th>
+            <th>
+                Взуття
+            </th>
+            <th>
+                Користувач
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Rating)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Comment)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ReviewDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Product.Name)
+            </td>
+                <td>
+                    @($"{item.User.FirstName} {item.User.LastName}")
+                </td>
+            <td>
+                    <a asp-action="Edit" asp-route-id="@item.ReviewsId" class="btn btn-warning btn-sm">Редагувати</a>
+                    <a asp-action="Details" asp-route-id="@item.ReviewsId" class="btn btn-info btn-sm">Деталі</a>
+                    <a asp-action="Delete" asp-route-id="@item.ReviewsId" class="btn btn-danger btn-sm">Видалити</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

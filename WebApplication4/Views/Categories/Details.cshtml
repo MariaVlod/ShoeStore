@@ -1,0 +1,30 @@
+﻿@model WebApplication4.Models.Category
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Детально</h1>
+
+<div>
+    <h4>Тип взуття</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            Назва:
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Name)
+        </dd>
+        <dt class = "col-sm-2">
+            Опис:
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Description)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.CategoriesId">Редагувати</a> |
+    <a asp-action="Index">Повернутися назад</a>
+</div>

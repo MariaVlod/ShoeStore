@@ -1,0 +1,202 @@
+﻿@model IEnumerable<WebApplication4.Models.Product>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1 class="text-start fw-bold">Взуття</h1>
+<link href="~/css/Index.css" rel="stylesheet" />
+
+<p>
+    <a asp-action="Create" class="btn btn-dark" btn-lg">Додати нове взуття</a>
+</p>
+
+
+
+
+
+
+@{
+    var currentCategory = ViewData["CurrentCategory"]?.ToString();
+    var currentBrand = ViewData["CurrentBrand"]?.ToString();
+    var currentSortOrder = ViewData["SortOrder"]?.ToString();
+    var currentFilter = ViewData["CurrentFilter"]?.ToString();
+    var currentProductId = ViewData["CurrentProductId"]?.ToString();
+    var averagePrice = ViewData["AveragePrice"] as double?;
+
+}
+
+<!-- Форма для фільтрації та сортування -->
+<form method="get">
+    <div class="row g-3">
+        <!-- Поле пошуку -->
+        <div class="col-md-3">
+            <label for="searchString" class="form-label">Пошук:</label>
+            <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" class="form-control" />
+        </div>
+
+        <!-- Фільтр категорій -->
+        <div class="col-md-2">
+            <label for="categoryId" class="form-label">Категорія:</label>
+            <select name="categoryId" class="form-select">
+                <option value="">Всі Категорії</option>
+                @foreach (var category in ViewData["Categories"] as SelectList)
+                {
+                    <option value="@category.Value" selected="@(ViewData["CurrentCategory"]?.ToString() == category.Value)">
+                        @category.Text
+                    </option>
+                }
+            </select>
+        </div>
+
+        <!-- Фільтр брендів -->
+        <div class="col-md-2">
+            <label for="brandId" class="form-label">Бренд:</label>
+            <select name="brandId" class="form-select">
+                <option value="">Всі Бренди</option>
+                @foreach (var brand in ViewData["Brands"] as SelectList)
+                {
+                    <option value="@brand.Value" selected="@(ViewData["CurrentBrand"]?.ToString() == brand.Value)">
+                        @brand.Text
+                    </option>
+                }
+            </select>
+        </div>
+
+        <!-- Фільтр кольорів -->
+        <div class="col-md-2">
+            <label for="colorId" class="form-label">Колір:</label>
+            <select name="colorId" class="form-select">
+                <option value="">Всі Кольори</option>
+                @foreach (var color in ViewData["Colors"] as SelectList)
+                {
+                    <option value="@color.Value" selected="@(ViewData["CurrentColor"]?.ToString() == color.Value)">
+                        @color.Text
+                    </option>
+                }
+            </select>
+        </div>
+
+        <!-- Фільтр статі -->
+        <div class="col-md-2">
+            <label for="genderId" class="form-label">Стать:</label>
+            <select name="genderId" class="form-select">
+                <option value="">Всі</option>
+                @foreach (var gender in ViewData["Genders"] as SelectList)
+                {
+                    <option value="@gender.Value" selected="@(ViewData["CurrentGender"]?.ToString() == gender.Value)">
+                        @gender.Text
+                    </option>
+                }
+            </select>
+        </div>
+
+        <!-- Фільтр матеріалів -->
+        <div class="col-md-2">
+            <label for="materialId" class="form-label">Матеріал:</label>
+            <select name="materialId" class="form-select">
+                <option value="">Всі Матеріали</option>
+                @foreach (var material in ViewData["Materials"] as SelectList)
+                {
+                    <option value="@material.Value" selected="@(ViewData["CurrentMaterial"]?.ToString() == material.Value)">
+                        @material.Text
+                    </option>
+                }
+            </select>
+        </div>
+
+        <!-- Фільтр розмірів -->
+        <div class="col-md-2">
+            <label for="sizeId" class="form-label">Розмір:</label>
+            <select name="sizeId" class="form-select">
+                <option value="">Всі Розміри</option>
+                @foreach (var size in ViewData["Sizes"] as SelectList)
+                {
+                    <option value="@size.Value" selected="@(ViewData["CurrentSize"]?.ToString() == size.Value)">
+                        @size.Text
+                    </option>
+                }
+            </select>
+        </div>
+
+        
+
+        <!-- Фільтр за ID продукту -->
+        <div class="col-md-2">
+            <label for="productId" class="form-label">ID продукту:</label>
+            <input type="number" name="productId" value="@ViewData["CurrentProductId"]" class="form-control" placeholder="ID продукту" />
+        </div>
+
+        <!-- Сортування -->
+        <div class="col-md-2">
+            <label for="sortOrder" class="form-label">Сортування:</label>
+            <select name="sortOrder" class="form-select">
+                <option value="id_asc" selected="@(ViewData["SortOrder"]?.ToString() == "id_asc")">ID по зростанню</option>
+                <option value="id_desc" selected="@(ViewData["SortOrder"]?.ToString() == "id_desc")">ID по спаданні</option>
+                <option value="name_asc" selected="@(ViewData["SortOrder"]?.ToString() == "name_asc")">Назва по зростанню</option>
+                <option value="name_desc" selected="@(ViewData["SortOrder"]?.ToString() == "name_desc")">Назва по спаданні</option>
+                <option value="Price" selected="@(ViewData["SortOrder"]?.ToString() == "Price")">Ціна по зростанню</option>
+                <option value="price_desc" selected="@(ViewData["SortOrder"]?.ToString() == "price_desc")">Ціна по спаданні</option>
+            </select>
+        </div>
+
+        <!-- Кнопки -->
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary">Фільтрувати</button>
+            <a href="/Products/Index" class="btn btn-secondary">Очистити</a>
+        </div>
+    </div>
+</form>
+
+
+
+
+
+
+
+
+
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Назва</th>
+            <th>Опис</th>
+            <th>Ціна</th>
+            <th>Кількість</th>
+            <th>Бренд</th>
+            <th>Тип взуття</th>
+            <th>Сезон</th>
+            <th>Матеріал</th>
+            <th>Розмір</th>
+            <th>Колір</th>
+            <th>Стать</th>
+            <th>Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+             <td>@Html.DisplayFor(modelItem => item.ProductId)</td>
+            <td>@Html.DisplayFor(modelItem => item.Name)</td>
+            <td>@Html.DisplayFor(modelItem => item.Description)</td>
+            <td>@Html.DisplayFor(modelItem => item.Price)</td>
+            <td>@Html.DisplayFor(modelItem => item.Quantity)</td>
+            <td>@Html.DisplayFor(modelItem => item.Brand.BrandName)</td>
+            <td>@Html.DisplayFor(modelItem => item.Categories.Name)</td>
+            <td>@Html.DisplayFor(modelItem => item.Season)</td>
+            <td>@Html.DisplayFor(modelItem => item.Material.MaterialName)</td>
+            <td>@Html.DisplayFor(modelItem => item.Size.SizeValue)</td>
+            <td>@Html.DisplayFor(modelItem => item.Color.ColorName)</td>
+            <td>@Html.DisplayFor(modelItem => item.Gender.GenderName)</td>
+
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.ProductId" class="btn btn-warning btn-sm">Редагувати</a>
+                <a asp-action="Details" asp-route-id="@item.ProductId" class="btn btn-info btn-sm">Деталі</a>
+                <a asp-action="Delete" asp-route-id="@item.ProductId" class="btn btn-danger btn-sm">Видалити</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

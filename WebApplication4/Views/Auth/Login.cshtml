@@ -1,0 +1,18 @@
+﻿<h2>Вхід</h2>
+
+<form asp-action="Login" method="post">
+    <div>
+        <label>Email:</label>
+        <input name="email" type="email" required />
+    </div>
+    <div>
+        <label>Пароль:</label>
+        <input name="password" type="password" required />
+    </div>
+    <button type="submit">Увійти</button>
+</form>
+
+@if (ViewBag.Error != null)
+{
+    <p style="color:red">@ViewBag.Error</p>
+}

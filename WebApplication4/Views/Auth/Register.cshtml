@@ -1,0 +1,31 @@
+﻿@model WebApplication4.Models.User
+
+<h2>Реєстрація</h2>
+
+<form asp-action="Register" method="post">
+    <div>
+        <label>Ім'я:</label>
+        <input asp-for="FirstName" required />
+    </div>
+    <div>
+        <label>Прізвище:</label>
+        <input asp-for="LastName" required />
+    </div>
+    <div>
+        <label>Email:</label>
+        <input asp-for="Email" type="email" required />
+    </div>
+    <div>
+        <label>Телефон:</label>
+        <input asp-for="Phone" required />
+    </div>
+    <div>
+        <label>Адреса:</label>
+        <input asp-for="Address" required />
+    </div>
+    <div>
+        <label>Пароль:</label>
+        <input asp-for="Password" type="password" required />
+    </div>
+    <button type="submit">Зареєструватися</button>
+</form>

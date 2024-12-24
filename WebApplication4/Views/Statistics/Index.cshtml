@@ -1,0 +1,103 @@
+﻿
+<link href="~/css/Statistic.css" rel="stylesheet" />
+
+<div class="statistics-container">
+    <h1>Сторінка статистики</h1>
+
+
+
+
+
+
+    <div class="stat-item">
+        <strong>Найпопулярніше взуття:</strong> @ViewData["MostPopularProduct"]
+    </div>
+    <div class="stat-item">
+        <strong>Найактивніший користувач:</strong> @ViewData["MostActiveUser"]
+    </div>
+
+   
+
+
+
+    <div class="stat-item">
+        <strong>Найдорожче взуття:</strong>
+        @if (ViewData["MostExpensiveProduct"] is not null)
+        {
+            var product = ViewData["MostExpensiveProduct"] as dynamic;
+            @($"{product?.Name} - {Math.Round((decimal?)product?.Price ?? 0, 2)} грн")
+        }
+        else
+        {
+            <span>Немає товарів</span>
+        }
+    </div>
+    <div class="stat-item">
+        <strong>Найдешевше взуття:</strong>
+        @if (ViewData["CheapestProduct"] is not null)
+        {
+            var product = ViewData["CheapestProduct"] as dynamic;
+            @($"{product?.Name} - {Math.Round((decimal?)product?.Price ?? 0, 2)} грн")
+        }
+        else
+        {
+            <span>Немає товарів</span>
+        }
+    </div>
+    <div class="stat-item">
+        <strong>Найменш популярне взуття:</strong> @ViewData["LeastPopularProduct"]
+    </div>
+    <div class="stat-item">
+        <strong>Загальний дохід:</strong> @(ViewData["TotalRevenue"] != null ? $"{ViewData["TotalRevenue"]:N2} грн" : "Немає даних")
+    </div>
+    <div class="stat-item">
+        <strong>Середня ціна товарів:</strong> @ViewData["AverageProductPrice"] грн
+    </div>
+    <div class="stat-item">
+        <strong>Кількість замовлень за останній місяць:</strong> @ViewData["LastMonthOrders"]
+    </div>
+    <div class="stat-item">
+        <strong>Найпопулярніший бренд:</strong> @ViewData["MostPopularBrand"]
+    </div>
+    <div class="stat-item">
+        <strong>Найпопулярніший колір:</strong> @ViewData["MostPopularColor"]
+    </div>
+    <div class="stat-item">
+        <strong>Найпопулярніший матеріал:</strong> @ViewData["MostPopularMaterial"]
+    </div>
+    <div class="stat-item">
+        <strong>Найпопулярніший розмір:</strong> @ViewData["MostPopularSize"]
+    </div>
+    <div class="stat-item">
+        <strong>Найпопулярніша категорія товарів:</strong> @ViewData["MostPopularCategory"]
+    </div>
+    <div class="stat-item">
+        <strong>Найпопулярніший сезон:</strong> @ViewData["MostPopularSeason"]
+    </div>
+    <div class="stat-item">
+        <strong>Найбільше замовлення за сумою:</strong> @ViewData["LargestOrder"] 
+    </div>
+    <div class="stat-item">
+        <strong>Найменше замовлення за сумою:</strong> @ViewData["SmallestOrder"] 
+    </div>
+    <div class="stat-item">
+        <strong>Кількість скасованих замовлень:</strong> @ViewData["CancelledOrdersCount"]
+    </div>
+    <div class="stat-item">
+        <strong>Відсоток користувачів, які залишили відгуки:</strong> @ViewData["UsersWithReviewsPercentage"]%
+    </div>
+    <div class="stat-item">
+        <strong>Середня тривалість доставки:</strong> @ViewData["AverageDeliveryTime"] 
+    </div>
+    <h2>Статистика відгуків</h2>
+    <div class="stat-item">
+        <strong>Середня оцінка товарів:</strong> @ViewData["AverageRating"]
+    </div>
+    <div class="stat-item">
+        <strong>Товар з найвищою оцінкою:</strong> @ViewData["HighestRatedProducts"]
+    </div>
+
+    <div class="stat-item">
+        <strong>Товар із найнижчою оцінкою:</strong> @ViewData["LowestRatedProduct"] (@ViewData["LowestRating"])
+    </div>
+</div>

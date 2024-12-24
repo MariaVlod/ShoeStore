@@ -1,0 +1,73 @@
+﻿body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #444;
+    margin: 20px 0;
+    text-align: left;
+    padding-left: 10px;
+    border-left: 4px solid #5a5a5a;
+}
+
+.details-container > h4 {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #444;
+}
+
+.details-container dl.row dt {
+    font-weight: bold;
+    color: #555;
+    
+}
+
+.details-container dl.row dd {
+    color: #333;
+    font-size: 1rem;
+}
+    .details-container dl.row dd:hover {
+        color: #341d1d; /* Жовтий колір */
+        transition: color 0.3s ease; /* Плавний перехід */
+    }
+
+.details-container hr {
+    border: 1px solid #ccc;
+    margin: 20px 0;
+}
+
+.details-container a {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #fff;
+    background-color: #212529;
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+    .details-container a:hover {
+        background-color: #333;
+    }
+
+form button {
+    padding: 8px 15px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    border-radius: 4px;
+    color: #fff;
+    background-color: #007bff;
+    border: none;
+    transition: background-color 0.3s;
+}
+
+    form button:hover {
+        background-color: #0056b3;
+    }

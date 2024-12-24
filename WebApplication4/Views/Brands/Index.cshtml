@@ -1,0 +1,35 @@
+﻿@model IEnumerable<WebApplication4.Models.Brand>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1 class="text-start fw-bold">Бренд</h1>
+<link href="~/css/Index.css" rel="stylesheet" />
+<p>
+    <a asp-action="Create" class="btn btn-dark" btn-lg">Додати бренд</a>
+</p>
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>
+               Назва бренду
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.BrandName)
+            </td>
+            <td>
+                    <a asp-action="Edit" asp-route-id="@item.BrandId" class="btn btn-warning btn-sm">Редагувати</a>|
+                    <a asp-action="Details" asp-route-id="@item.BrandId" class="btn btn-info btn-sm">Деталі</a> |
+                    <a asp-action="Delete" asp-route-id="@item.BrandId" class="btn btn-danger btn-sm">Видалити</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

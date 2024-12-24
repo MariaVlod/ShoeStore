@@ -1,0 +1,111 @@
+﻿@model IEnumerable<WebApplication4.Models.User>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1 class="text-start fw-bold">Користувачі</h1>
+<link href="~/css/Index.css" rel="stylesheet" />
+<p>
+    <a asp-action="Create" class="btn btn-dark" btn-lg">Додати нового користувача</a>
+</p>
+
+
+
+<!-- Форма для фільтрації та сортування -->
+<form method="get">
+    <div class="row g-3">
+        <!-- Поле пошуку -->
+        <div class="col-md-3">
+            <label for="searchString" class="form-label">Пошук:</label>
+            <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" class="form-control" />
+        </div>
+
+        <!-- Сортування -->
+        <div class="col-md-3">
+            <label for="sortOrder" class="form-label">Сортувати за:</label>
+            <select name="sortOrder" class="form-select">
+                <option value="FirstName" selected="@(ViewData["SortOrder"]?.ToString() == "FirstName")">Ім'я (А до Я)</option>
+                <option value="firstName_desc" selected="@(ViewData["SortOrder"]?.ToString() == "firstName_desc")">Ім'я (Я до А)</option>
+                <option value="LastName" selected="@(ViewData["SortOrder"]?.ToString() == "LastName")">Прізвище (А до Я)</option>
+                <option value="lastName_desc" selected="@(ViewData["SortOrder"]?.ToString() == "lastName_desc")">Прізвище (Я до А)</option>
+                <option value="Email" selected="@(ViewData["SortOrder"]?.ToString() == "Email")">Email (А до Я)</option>
+                <option value="email_desc" selected="@(ViewData["SortOrder"]?.ToString() == "email_desc")">Email (Я до А)</option>
+                <option value="Phone" selected="@(ViewData["SortOrder"]?.ToString() == "Phone")">Телефон (0 до 9)</option>
+                <option value="phone_desc" selected="@(ViewData["SortOrder"]?.ToString() == "phone_desc")">Телефон (9 до 0)</option>
+                <option value="Address" selected="@(ViewData["SortOrder"]?.ToString() == "Address")">Адреса (А до Я)</option>
+                <option value="address_desc" selected="@(ViewData["SortOrder"]?.ToString() == "address_desc")">Адреса (Я до А)</option>
+                <option value="userId_asc" selected="@(ViewData["SortOrder"] == "userId_asc")">ID зростанням</option>
+                <option value="userId_desc" selected="@(ViewData["SortOrder"] == "userId_desc")">ID спаданням</option>
+            </select>
+        </div>
+
+        <!-- Кнопки -->
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary">Фільтрувати</button>
+            <a href="/Users/Index" class="btn btn-secondary">Очистити</a>
+        </div>
+    </div>
+</form>
+
+
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>
+               ID
+            </th>
+            <th>
+                Ім'я'
+            </th>
+            <th>
+                Фамілія
+            </th>
+            <th>
+                Електронна адреса
+            </th>
+            <th>
+                Номер телефону
+            </th>
+            <th>
+                Пароль
+            </th>
+            <th>
+                Адреса
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.UserId)
+                </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FirstName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.LastName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Email)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Phone)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Password)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Address)
+            </td>
+            <td>
+                    <a asp-action="Edit" asp-route-id="@item.UserId" class="btn btn-warning btn-sm">Редагувати</a>|
+                    <a asp-action="Details" asp-route-id="@item.UserId" class="btn btn-info btn-sm">Деталі</a>|
+                    <a asp-action="Delete" asp-route-id="@item.UserId" class="btn btn-danger btn-sm">Видалити</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
